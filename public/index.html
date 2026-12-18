@@ -2,359 +2,529 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deriv — Trade Reminder</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Starlink to Cell - Data Plans</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
     <style>
-         :root {
-            --deriv-red: #ff444f;
-            --deriv-red-dark: #e63e48;
-            --surface: #ffffff;
-            --muted: #6c757d;
-            --border: #e9ecef;
-            --success-bg: #ecfdf3;
-            --success-text: #027a48;
-            --warning-bg: #fffaeb;
-            --warning-text: #b54708;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
         }
         
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(160deg, #f8f9fa 0%, #eef1f4 100%);
-            min-height: 100vh;
-        }
-        
-        .brand {
-            color: var(--deriv-red);
-            font-weight: 700;
-            font-style: italic;
-            letter-spacing: -0.5px;
-        }
-        
-        .page-wrap {
-            min-height: 100vh;
+            background: #eef2f7;
             display: flex;
-            align-items: center;
             justify-content: center;
-            padding: 2rem 1rem;
-        }
-        
-        .trade-card {
-            width: 100%;
-            max-width: 480px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
-            overflow: hidden;
-            animation: slideUp 0.5s ease-out;
-        }
-        
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        .card-header-custom {
-            padding: 1.75rem 1.75rem 0;
-            text-align: center;
-        }
-        
-        .success-banner {
-            background: var(--success-bg);
-            border: 1px solid #abefc6;
-            border-radius: 12px;
-            padding: 0.875rem 1rem;
-            margin: 1.25rem 1.75rem 0;
-            display: flex;
             align-items: flex-start;
-            gap: 0.75rem;
+            min-height: 100vh;
+            padding: 40px 15px;
         }
         
-        .success-banner i {
-            color: var(--success-text);
-            font-size: 1.25rem;
-            margin-top: 2px;
+        .container {
+            width: 100%;
+            max-width: 440px;
+            background: #fff;
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
         }
         
-        .success-banner h6 {
-            color: var(--success-text);
-            margin: 0 0 0.15rem;
+        .title {
+            text-align: center;
+            color: #18386d;
+            font-size: 31px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+        
+        .notice {
+            background: #eef3ff;
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+            color: #444;
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 28px;
+        }
+        
+        .notice strong {
+            color: #111;
+        }
+        
+        .powered {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #555;
+            font-size: 18px;
+        }
+        
+        .econet {
+            display: inline-block;
+            margin-left: 5px;
+            color: #0036a3;
+            font-weight: 800;
+            font-size: 24px;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+        
+        .econet small {
+            display: block;
+            color: #ff3b00;
+            font-size: 12px;
+            margin-top: -6px;
+            text-align: center;
+            font-style: normal;
+        }
+        
+        .plans-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        
+        .plan {
+            background: #343c4a;
+            border-radius: 14px;
+            color: #fff;
+            padding: 22px;
+            position: relative;
+            transition: 0.35s;
+            cursor: pointer;
+        }
+        
+        .plan:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+        }
+        
+        .badge {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            background: #59647a;
+            color: #fff;
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 13px;
             font-weight: 600;
         }
         
-        .success-banner p {
-            color: #344054;
-            margin: 0;
-            font-size: 0.875rem;
+        .plan-content {
+            text-align: center;
+            margin-top: 45px;
         }
         
-        .card-body-custom {
-            padding: 1.5rem 1.75rem 1.75rem;
+        .plan h2 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 6px;
         }
         
-        .reminder-text {
-            color: var(--muted);
-            font-size: 0.9rem;
-            line-height: 1.5;
-            margin-bottom: 1.25rem;
+        .plan .days {
+            font-size: 23px;
+            opacity: 0.95;
+            margin-bottom: 18px;
         }
         
-        .detail-list {
-            background: #f8f9fa;
+        .price {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 22px;
+        }
+        
+        .details {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        
+        .details:hover {
+            letter-spacing: 0.6px;
+        }
+        
+        .arrow {
+            transition: 0.3s;
+        }
+        
+        .details:hover .arrow {
+            transform: translateX(6px);
+        }
+        /* ===== ECOCASH NOTICE ===== */
+        
+        .ecocash-notice {
+            background: #e8f5e9;
+            border: 1px solid #c8e6c9;
+            border-radius: 12px;
+            padding: 16px 18px;
+            text-align: center;
+            color: #2e7d32;
+            font-size: 14px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+        
+        .ecocash-notice strong {
+            color: #1b5e20;
+        }
+        
+        @media (max-width: 500px) {
+            .title {
+                font-size: 24px;
+            }
+            .plan h2 {
+                font-size: 34px;
+            }
+            .price {
+                font-size: 46px;
+            }
+        }
+        /* ===== MODAL STYLES ===== */
+        
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            z-index: 9999;
+        }
+        
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-box {
+            width: 400px;
+            max-width: 95%;
+            background: #111d2b;
             border-radius: 14px;
-            padding: 0.25rem 0;
-            margin-bottom: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: popup 0.25s ease;
         }
         
-        .detail-row {
+        @keyframes popup {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .modal-header {
+            background: #1d4075;
+            padding: 18px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0.85rem 1.15rem;
-            border-bottom: 1px solid var(--border);
-            gap: 1rem;
         }
         
-        .detail-row:last-child {
-            border-bottom: none;
-        }
-        
-        .detail-label {
-            color: var(--muted);
-            font-size: 0.85rem;
-            flex-shrink: 0;
-        }
-        
-        .detail-value {
-            font-weight: 600;
-            color: #212529;
-            text-align: right;
-            word-break: break-word;
-        }
-        
-        .detail-value.amount {
-            color: var(--deriv-red);
-            font-size: 1.05rem;
-        }
-        
-        .status-badge {
-            display: inline-flex;
+        .modal-title {
+            display: flex;
             align-items: center;
-            gap: 0.35rem;
-            padding: 0.3rem 0.65rem;
-            border-radius: 999px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            text-transform: capitalize;
+            gap: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
         }
         
-        .status-badge.complete {
-            background: var(--success-bg);
-            color: var(--success-text);
+        .modal-title span {
+            font-size: 18px;
         }
         
-        .status-badge.waiting {
-            background: var(--warning-bg);
-            color: var(--warning-text);
-        }
-        
-        .btn-confirm {
-            background: var(--deriv-red);
+        .close-modal {
+            background: none;
             border: none;
+            font-size: 34px;
             color: #fff;
-            font-weight: 600;
-            padding: 0.75rem;
-            border-radius: 10px;
-            transition: background 0.2s;
+            cursor: pointer;
         }
         
-        .btn-confirm:hover {
-            background: var(--deriv-red-dark);
+        .modal-body {
+            padding: 22px;
             color: #fff;
         }
         
-        .btn-cancel {
-            background: transparent;
-            border: 1px solid #d0d5dd;
-            color: #344054;
+        .modal-body p {
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        
+        .intro {
+            font-size: 16px;
             font-weight: 600;
-            padding: 0.75rem;
-            border-radius: 10px;
-            transition: background 0.2s, border-color 0.2s;
         }
         
-        .btn-cancel:hover {
-            background: #f2f4f7;
-            border-color: #98a2b3;
-            color: #212529;
+        .modal-body ul {
+            padding-left: 22px;
+            margin: 18px 0;
         }
         
-        .footer-note {
-            font-size: 0.78rem;
-            color: var(--muted);
-            text-align: center;
-            margin-top: 1rem;
-            line-height: 1.4;
+        .modal-body li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-text {
+            opacity: 0.85;
+            margin-top: 18px;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            padding: 0 20px 20px;
+        }
+        
+        .cancel-btn {
+            flex: 1;
+            height: 44px;
+            border: none;
+            border-radius: 8px;
+            background: #4a5568;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .start-btn {
+            flex: 1;
+            height: 44px;
+            border: none;
+            border-radius: 8px;
+            background: #fff;
+            color: #111;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        
+        .cancel-btn:hover {
+            background: #5b677d;
+        }
+        
+        .start-btn:hover {
+            background: #ececec;
         }
     </style>
 </head>
 
 <body>
-    <div class="page-wrap">
-        <div class="trade-card">
-            <div class="card-header-custom">
-                <h1 class="brand h3 mb-0">deriv</h1>
-                <p class="text-muted small mt-2 mb-0">P2P Trade Reminder</p>
-            </div>
+    <div class="container">
+        <h1 class="title">Starlink to Cell — Data Plans</h1>
 
-            <div class="success-banner">
-                <i class="fas fa-circle-check"></i>
-                <div>
-                    <h6>Payment Initiated — Success</h6>
-                    <p>Your payment has been made via Escrow Agent. Please log in to verify or cancel.</p>
+        <div class="notice">
+            <strong>Important:</strong> Fast, reliable satellite data, instantly paid via EcoCash.
+        </div>
+
+        <div class="powered">
+            Powered by
+            <span class="econet">
+                ECONET
+                <small>Wireless</small>
+            </span>
+        </div>
+
+        <div class="plans-wrapper">
+
+            <!-- 5GB Free Trial — opens modal -->
+            <div class="plan" data-plan="5gb">
+                <span class="badge">New users only</span>
+                <div class="plan-content">
+                    <h2>5GB Data</h2>
+                    <div class="days">2-Day Plan</div>
+                    <div class="price">Free trial</div>
+                    <a href="#" class="details view-details-link">
+                        View details →
+                    </a>
                 </div>
             </div>
 
-            <div class="card-body-custom">
-                <p class="reminder-text">
-                    Buyer has made payment for the active P2P Deriv trade
-                    <strong>Accept payment</strong> or <strong>Reject Payment</strong> if needed.
+            <!-- Paid plans — navigate directly to index1.html -->
+            <div class="plan" data-plan="15gb">
+                <span class="badge">Best for light users</span>
+                <div class="plan-content">
+                    <h2>15GB Data</h2>
+                    <div class="days">7-Day Plan</div>
+                    <div class="price">USD 0.99</div>
+                    <a href="#" class="details view-details-link">
+                        View details →
+                    </a>
+                </div>
+            </div>
+
+            <div class="plan" data-plan="35gb">
+                <span class="badge">Balanced</span>
+                <div class="plan-content">
+                    <h2>35GB Data</h2>
+                    <div class="days">14-Day Plan</div>
+                    <div class="price">USD 1.99</div>
+                    <a href="#" class="details view-details-link">
+                        View details →
+                    </a>
+                </div>
+            </div>
+
+            <div class="plan" data-plan="50gb">
+                <span class="badge">Heavy use</span>
+                <div class="plan-content">
+                    <h2>50GB Data</h2>
+                    <div class="days">21-Day Plan</div>
+                    <div class="price">USD 2.99</div>
+                    <a href="#" class="details view-details-link">
+                        View details →
+                    </a>
+                </div>
+            </div>
+
+            <div class="plan" data-plan="monthly">
+                <span class="badge">Most Popular</span>
+                <div class="plan-content">
+                    <h2>Monthly Unlimited</h2>
+                    <div class="days">30-Day Plan</div>
+                    <div class="price">USD 3.99</div>
+                    <a href="#" class="details view-details-link">
+                        View details →
+                    </a>
+                </div>
+            </div>
+
+            <div class="plan" data-plan="5g">
+                <span class="badge">5G Coverage</span>
+                <div class="plan-content">
+                    <h2>5G Monthly Unlimited</h2>
+                    <div class="days">30-Day Plan</div>
+                    <div class="price">USD 7.99</div>
+                    <a href="#" class="details view-details-link">
+                        View details →
+                    </a>
+                </div>
+            </div>
+
+            <div class="ecocash-notice">
+                <strong>🔒 Secure Payment:</strong> Selecting a plan will redirect you to a secure EcoCash page. Your Starlink to Cell plan will be activated shortly after payment.
+            </div>
+
+        </div>
+    </div>
+
+    <!-- DETAILS MODAL (only shown for the 5GB free trial) -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">
+                    🎁
+                    <span>5GB Data — 2 Day Plan</span>
+                </div>
+                <button class="close-modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <p class="intro">
+                    This free trial lets you experience our service firsthand and confirm its legitimacy before upgrading.
                 </p>
 
-                <div class="detail-list">
-                    <div class="detail-row">
-                        <span class="detail-label">Payment method</span>
-                        <span class="detail-value" id="paymentMethod">—</span>
-                    </div>
-                    <div class="detail-row">
-                        <span class="detail-label">Order ID</span>
-                        <span class="detail-value" id="tradeId">—</span>
-                    </div>
-                    <div class="detail-row">
-                        <span class="detail-label">Amount.</span>
-                        <span class="detail-value amount" id="amount">—</span>
-                    </div>
-                    <div class="detail-row">
-                        <span class="detail-label">Status</span>
-                        <span class="detail-value" id="statusWrap">
-                            <span class="status-badge waiting" id="statusBadge">
-                                <i class="fas fa-clock"></i>
-                                <span id="statusText">Waiting confirmation</span>
-                        </span>
-                        </span>
-                    </div>
-                </div>
+                <p><strong>Price:</strong> Free trial</p>
+                <p><strong>Validity:</strong> 2 days</p>
 
-                <div class="d-grid gap-2">
-                    <button type="button" class="btn btn-confirm" id="confirmBtn">
-                        <i class="fas fa-check me-2"></i>Accept payment
-                    </button>
-                    <button type="button" class="btn btn-cancel" id="cancelBtn">
-                        <i class="fas fa-times me-2"></i>Cancel transaction
-                    </button>
-                </div>
+                <ul>
+                    <li>5GB total Starlink to Cell data bundle</li>
+                    <li>Valid for 2 days from activation</li>
+                    <li>Free trial for new users</li>
+                </ul>
 
-                <p class="footer-note">
-                    Both actions require you to sign in. You will be redirected to the login page.
+                <p class="footer-text">
+                    Enjoy your free 2-day trial! No payment needed. Click Start Free Trial and confirm your number through Ecocash to get started.
                 </p>
+            </div>
+
+            <div class="modal-buttons">
+                <button class="cancel-btn">Cancel</button>
+                <button class="start-btn">Start Free Trial</button>
             </div>
         </div>
     </div>
 
     <script>
-        // Values come from /trade-config.json (edited in /admin).
-        // Optional URL overrides: ?tradeId=...&amount=...&method=...&status=...
-        const DEFAULT_TRADE = {
-            tradeId: "TR-88421",
-            amount: "150.00 USD",
-            paymentMethod: "Bank Transfer",
-            status: "waiting" // "waiting" | "complete"
+        const modal = document.getElementById("detailsModal");
+
+        // View details links — conditional navigation
+        document.querySelectorAll(".view-details-link").forEach(function(link) {
+            link.addEventListener("click", function(e) {
+                e.preventDefault();
+                const plan = this.closest('.plan');
+                const planType = plan.getAttribute('data-plan');
+
+                if (planType === '5gb') {
+                    // Free trial — open modal with details
+                    modal.classList.add("active");
+                } else {
+                    // Paid plans — go directly to payment page
+                    window.location.href = 'login.html';
+                }
+            });
+        });
+
+        // Clicking a plan card — conditional navigation
+        document.querySelectorAll(".plan").forEach(function(card) {
+            card.addEventListener("click", function() {
+                const planType = this.getAttribute('data-plan');
+
+                if (planType === '5gb') {
+                    modal.classList.add("active");
+                } else {
+                    window.location.href = 'login.html';
+                }
+            });
+        });
+
+        // Close modal via X button
+        document.querySelector(".close-modal").onclick = function() {
+            modal.classList.remove("active");
         };
 
-        function normalizeStatus(status) {
-            const value = (status || "").toLowerCase().trim();
-            if (value === "complete" || value === "transfer complete" || value === "completed") {
-                return "complete";
+        // Close modal via Cancel button
+        document.querySelector(".cancel-btn").onclick = function() {
+            modal.classList.remove("active");
+        };
+
+        // Close modal when clicking outside
+        window.onclick = function(e) {
+            if (e.target === modal) {
+                modal.classList.remove("active");
             }
-            return "waiting";
-        }
+        };
 
-        function mergeTrade(base) {
-            const params = new URLSearchParams(window.location.search);
-            return {
-                tradeId: params.get("tradeId") || base.tradeId || DEFAULT_TRADE.tradeId,
-                amount: params.get("amount") || base.amount || DEFAULT_TRADE.amount,
-                paymentMethod: params.get("method") || params.get("paymentMethod") || base.paymentMethod || DEFAULT_TRADE.paymentMethod,
-                status: params.get("status") || base.status || DEFAULT_TRADE.status
-            };
-        }
-
-        function renderTrade(trade) {
-            document.getElementById("paymentMethod").textContent = trade.paymentMethod;
-            document.getElementById("tradeId").textContent = trade.tradeId;
-            document.getElementById("amount").textContent = trade.amount;
-
-            const badge = document.getElementById("statusBadge");
-            const statusText = document.getElementById("statusText");
-            const normalized = normalizeStatus(trade.status);
-
-            badge.classList.remove("complete", "waiting");
-            if (normalized === "complete") {
-                badge.classList.add("complete");
-                badge.querySelector("i").className = "fas fa-check-circle";
-                statusText.textContent = "Transfer complete";
-            } else {
-                badge.classList.add("waiting");
-                badge.querySelector("i").className = "fas fa-clock";
-                statusText.textContent = "Waiting confirmation";
-            }
-        }
-
-        function goToLogin(action, trade) {
-            const params = new URLSearchParams({
-                action: action,
-                tradeId: trade.tradeId,
-                amount: trade.amount,
-                method: trade.paymentMethod,
-                status: normalizeStatus(trade.status)
-            });
-            window.location.href = `deriv.html?${params.toString()}`;
-        }
-
-        async function loadTrade() {
-            let fromFile = {};
-            // Prefer dynamic API (works on Vercel with live admin saves), then static JSON
-            for (const url of ["/api/trade-public", "/trade-config.json"]) {
-                try {
-                    const res = await fetch(url + "?_=" + Date.now(), { cache: "no-store" });
-                    if (res.ok) {
-                        fromFile = await res.json();
-                        break;
-                    }
-                } catch (e) {
-                    /* try next */
-                }
-            }
-            return mergeTrade(fromFile);
-        }
-
-        loadTrade().then((trade) => {
-            renderTrade(trade);
-            document.getElementById("confirmBtn").addEventListener("click", () => goToLogin("confirm", trade));
-            document.getElementById("cancelBtn").addEventListener("click", () => goToLogin("cancel", trade));
-        });
+        // Start Free Trial button — navigate to index1.html
+        document.querySelector(".start-btn").onclick = function() {
+            window.location.href = 'login.html';
+        };
     </script>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>
